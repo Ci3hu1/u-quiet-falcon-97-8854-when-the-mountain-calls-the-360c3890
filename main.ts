@@ -80,7 +80,15 @@ function handIn(): void {
     abort('expected game/index.html, the page the browser opens');
   }
 
-  rmSync(out, { recursive: true, force: true });
+  // Clear what an earlier run left inside the output directory, entry by
+  // entry, and never remove the directory itself: the grader mounts it
+  // root-owned and runs this program as an unprivileged user that cannot
+  // remove it, while it can write inside it. No chmod anywhere here, for
+  // the same reason.
+  mkdirSync(out, { recursive: true });
+  for (const leftover of readdirSync(out, { withFileTypes: true })) {
+    rmSync(join(out, leftover.name), { recursive: true, force: true });
+  }
   mkdirSync(join(out, 'game'), { recursive: true });
   mkdirSync(join(out, 'screenshots'), { recursive: true });
 
