@@ -1,1 +1,1 @@
-{"description":"When the Mountain Calls: an original desktop browser ASCII roguelike in nine seeded regions.","license":"MIT","name":"when-the-mountain-calls","private":true,"scripts":{"build":"node main.ts","serve":"node serve.ts","test":"node --test tests/world.test.mjs"},"type":"module","version":"1.0.0"}
+{"description":"When the Mountain Calls: an original ASCII roguelike, built for a make.fun bounty.","license":"MIT","name":"when-the-mountain-calls","private":true,"scripts":{"test":"node --test ./tests/world.test.mjs"},"type":"module","version":"0.1.0"}

@@ -1,1 +1,5 @@
-out/
+# Hand-run staging folders from main.ts; the grader stages into /output instead.
+/out/
+/out-*/
+/node_modules/
+.DS_Store
